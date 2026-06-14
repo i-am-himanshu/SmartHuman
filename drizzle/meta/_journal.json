@@ -15,6 +15,13 @@
       "when": 1781233207917,
       "tag": "0001_plain_korvac",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1781424510307,
+      "tag": "0002_nifty_penance",
+      "breakpoints": true
     }
   ]
 }
