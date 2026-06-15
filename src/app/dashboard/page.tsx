@@ -4,11 +4,22 @@ import { DataTable } from "@/components/data-table";
 import { SectionCards } from "@/components/section-cards";
 import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { auth } from "@/server/utils/auth";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 
 import data from "./data.json";
 import ChatInputBox from "@/components/chat-input-box";
 
-export default function Page() {
+export default async function Page() {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) {
+    redirect("/login");
+  }
+
   return (
     <SidebarProvider
       style={
