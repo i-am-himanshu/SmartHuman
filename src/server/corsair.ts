@@ -4,7 +4,12 @@ import { googlecalendar } from "@corsair-dev/googlecalendar";
 import { conn } from "./db";
 
 export const corsair = createCorsair({
-  plugins: [gmail({ authType: "oauth_2" }), googlecalendar()],
+  plugins: [
+    gmail({
+      authType: "oauth_2",
+    }),
+    googlecalendar(),
+  ],
   database: conn,
   kek: process.env.CORSAIR_KEK!,
   multiTenancy: true,

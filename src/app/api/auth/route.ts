@@ -31,9 +31,7 @@ export async function GET(request: NextRequest) {
       state,
       redirectUri: REDIRECT_URI,
     });
-    const response = NextResponse.redirect(
-      "/dashboard?connected=" + result.plugin,
-    );
+    const response = NextResponse.redirect(new URL("/dashboard", request.url));
     response.cookies.delete("oauth_state");
     return response;
   } catch {

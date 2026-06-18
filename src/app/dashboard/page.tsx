@@ -10,6 +10,7 @@ import { redirect } from "next/navigation";
 
 import data from "./data.json";
 import ChatInputBox from "@/components/chat-input-box";
+import { ChatInputBoxWrapper } from "@/components/chat-inputbox-wrapper";
 
 export default async function Page() {
   const session = await auth.api.getSession({
@@ -40,7 +41,7 @@ export default async function Page() {
                 <ChartAreaInteractive />
               </div> */}
               {/* <DataTable data={data} /> */}
-              <ChatInputBox />
+              <ChatInputBoxWrapper />
             </div>
           </div>
         </div>
